@@ -1,0 +1,1134 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BTS — Além das Estrelas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --fundo: #090710;
+            --roxo: #bd83ff;
+            --claro: #ead9ff;
+            --texto: #aaa0b7;
+            --linha: #ffffff18;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--fundo);
+            color: white;
+            font-family: 'DM Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        /* FUNDO */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 80% 15%, #7839a52b, transparent 30%),
+                radial-gradient(circle at 10% 70%, #682d8a20, transparent 35%);
+        }
+
+        /* MENU */
+
+        header {
+            height: 85px;
+            padding: 0 8%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: 700;
+            letter-spacing: 7px;
+            color: var(--claro);
+        }
+
+        .logo span {
+            color: var(--roxo);
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #d1c6dc;
+            font-size: 12px;
+            transition: color .3s;
+        }
+
+        nav a:hover {
+            color: var(--roxo);
+        }
+
+        .menu {
+            display: none;
+            background: transparent;
+            color: white;
+            border: none;
+            font-size: 26px;
+            cursor: pointer;
+        }
+
+        /* CAPA */
+
+        .hero {
+            min-height: 760px;
+            height: 100vh;
+            max-height: 950px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .hero-image {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, #090710 5%, #090710d9 35%, #09071035 100%),
+                linear-gradient(0deg, #090710 0%, transparent 45%),
+                url("https://images.unsplash.com/photo-1470225620780-dba8ba36b745?q=85&w=2000&auto=format&fit=crop") center / cover;
+            opacity: .55;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            border: 1px solid #bd83ff35;
+            border-radius: 50%;
+            right: 8%;
+            top: 15%;
+            box-shadow: 0 0 100px #923ad52a;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            margin-left: 11%;
+            max-width: 520px;
+        }
+
+        .eyebrow {
+            color: var(--roxo);
+            font-size: 10px;
+            letter-spacing: 5px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(100px, 15vw, 175px);
+            line-height: .8;
+            font-weight: 500;
+            letter-spacing: -8px;
+        }
+
+        .hero h2 {
+            font-size: 11px;
+            letter-spacing: 10px;
+            font-weight: 400;
+            margin-top: 25px;
+            color: var(--claro);
+        }
+
+        .hero p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            font-style: italic;
+            color: #d9b9ff;
+            line-height: 1.4;
+            margin-top: 45px;
+        }
+
+        .botao-principal {
+            display: inline-block;
+            border: 1px solid var(--roxo);
+            padding: 15px 30px;
+            border-radius: 40px;
+            margin-top: 35px;
+            font-size: 12px;
+            transition: .3s;
+        }
+
+        .botao-principal:hover {
+            background: var(--roxo);
+            color: var(--fundo);
+            box-shadow: 0 0 30px #bd83ff66;
+        }
+
+        .rolagem {
+            position: absolute;
+            bottom: 35px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: var(--texto);
+            font-size: 10px;
+            letter-spacing: 3px;
+            z-index: 3;
+            white-space: nowrap;
+        }
+
+        /* ESTILO GERAL DAS SEÇÕES */
+
+        section {
+            padding: 110px 10%;
+        }
+
+        .etiqueta {
+            color: var(--roxo);
+            font-size: 10px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .titulo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(45px, 6vw, 70px);
+            font-weight: 400;
+            line-height: 1.1;
+        }
+
+        .titulo em {
+            color: var(--roxo);
+        }
+
+        .descricao {
+            color: var(--texto);
+            font-size: 13px;
+            line-height: 2;
+            max-width: 490px;
+            margin-top: 22px;
+        }
+
+        /* INTEGRANTES */
+
+        .membros {
+            background: linear-gradient(180deg, #090710, #100b19, #090710);
+        }
+
+        .cabecalho-membros {
+            text-align: center;
+            margin-bottom: 65px;
+        }
+
+        .cabecalho-membros .descricao {
+            margin: 20px auto 0;
+        }
+
+        .grade-membros {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .membro {
+            min-height: 300px;
+            border: 1px solid var(--linha);
+            border-radius: 100px 100px 12px 12px;
+            background: #171020;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: .4s;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            padding: 20px 5px;
+            isolation: isolate;
+        }
+
+        .membro img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            z-index: -2;
+            transition: transform .5s;
+        }
+
+        .membro::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background: linear-gradient(
+                180deg,
+                transparent 25%,
+                #09071055 55%,
+                #090710 100%
+            );
+        }
+
+        .membro:hover {
+            transform: translateY(-10px);
+            border-color: var(--roxo);
+            box-shadow: 0 10px 40px #a75ce52b;
+        }
+
+        .membro:hover img {
+            transform: scale(1.08);
+        }
+
+        .membro .numero {
+            position: absolute;
+            top: 18px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            text-shadow: 0 2px 10px black;
+        }
+
+        .membro h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 23px;
+            font-weight: 600;
+            z-index: 1;
+            text-shadow: 0 2px 10px black;
+        }
+
+        .membro .nome-completo {
+            font-size: 8px;
+            color: var(--claro);
+            letter-spacing: 2px;
+            margin-top: 7px;
+            z-index: 1;
+        }
+
+        .detalhe-membro {
+            min-height: 75px;
+            text-align: center;
+            color: var(--claro);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 23px;
+            padding-top: 25px;
+            opacity: 0;
+            transition: opacity .3s;
+        }
+
+        .detalhe-membro.visivel {
+            opacity: 1;
+        }
+
+        /* SOBRE */
+
+        .sobre {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 100px;
+            align-items: center;
+        }
+
+        .simbolo {
+            height: 370px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .simbolo::before {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            background: #7d3dbd20;
+            box-shadow: 0 0 100px #9146cf40;
+        }
+
+        .simbolo span {
+            font-size: 180px;
+            font-weight: 300;
+            color: var(--roxo);
+            font-family: 'Cormorant Garamond', serif;
+            z-index: 1;
+            text-shadow: 0 0 50px #bd83ff66;
+        }
+
+        /* MÚSICA */
+
+        .musica {
+            background: #100b19;
+            text-align: center;
+        }
+
+        .musica .descricao {
+            margin: 20px auto;
+        }
+
+        .spotify {
+            max-width: 650px;
+            margin: 45px auto 0;
+            border: 1px solid #6d438c;
+            border-radius: 15px;
+            overflow: hidden;
+            background: #171020;
+            padding: 12px;
+        }
+
+        .spotify iframe {
+            display: block;
+            width: 100%;
+            height: 352px;
+            border: none;
+            border-radius: 10px;
+        }
+
+        /* HISTÓRIA */
+
+        .linha-do-tempo {
+            max-width: 700px;
+            margin: 60px auto 0;
+        }
+
+        .acontecimento {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 30px;
+            padding-bottom: 45px;
+            position: relative;
+        }
+
+        .acontecimento:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            left: 82px;
+            top: 30px;
+            bottom: 0;
+            width: 1px;
+            background: #764c98;
+        }
+
+        .acontecimento strong {
+            font-size: 15px;
+            color: var(--roxo);
+        }
+
+        .acontecimento h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 27px;
+            font-weight: 500;
+        }
+
+        .acontecimento p {
+            color: var(--texto);
+            font-size: 12px;
+            margin-top: 9px;
+            line-height: 1.8;
+        }
+
+        /* MENSAGEM */
+
+        .surpresa {
+            text-align: center;
+            padding: 140px 20px;
+            background: radial-gradient(ellipse at center, #5528734a, transparent 65%);
+        }
+
+        .surpresa .titulo {
+            font-size: clamp(42px, 7vw, 75px);
+        }
+
+        .surpresa button {
+            margin-top: 35px;
+            padding: 16px 32px;
+            border-radius: 40px;
+            border: 1px solid var(--roxo);
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .surpresa button:hover {
+            background: var(--roxo);
+            color: var(--fundo);
+        }
+
+        .mensagem {
+            display: none;
+            max-width: 500px;
+            margin: 35px auto 0;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 29px;
+            line-height: 1.5;
+            color: var(--claro);
+        }
+
+        .mensagem.visivel {
+            display: block;
+            animation: aparecer .7s ease;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* RODAPÉ */
+
+        footer {
+            border-top: 1px solid var(--linha);
+            padding: 35px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--texto);
+            font-size: 11px;
+        }
+
+        footer strong {
+            color: var(--roxo);
+            letter-spacing: 5px;
+        }
+
+        /* ANIMAÇÕES DE ENTRADA */
+
+        .revelar {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .revelar.visivel {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* TABLETS */
+
+        @media (max-width: 950px) {
+            .grade-membros {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+
+            .sobre {
+                gap: 40px;
+            }
+        }
+
+        /* CELULARES */
+
+        @media (max-width: 650px) {
+            header {
+                padding: 0 7%;
+                height: 75px;
+            }
+
+            .menu {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                position: absolute;
+                right: 6%;
+                top: 70px;
+                width: 200px;
+                padding: 25px;
+                border: 1px solid #63417c;
+                border-radius: 12px;
+                background: #130d1c;
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            nav.aberto {
+                display: flex;
+            }
+
+            .hero {
+                min-height: 700px;
+                height: 90vh;
+            }
+
+            .hero-image {
+                background-position: center;
+                opacity: .35;
+            }
+
+            .hero-content {
+                margin: 80px 7% 0;
+            }
+
+            .hero h1 {
+                font-size: 110px;
+            }
+
+            .hero h2 {
+                letter-spacing: 7px;
+            }
+
+            .hero::after {
+                width: 280px;
+                height: 280px;
+                right: -90px;
+                top: 18%;
+            }
+
+            section {
+                padding: 85px 7%;
+            }
+
+            .grade-membros {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 15px;
+            }
+
+            .membro {
+                min-height: 260px;
+            }
+
+            .membro:last-child {
+                grid-column: 1 / -1;
+                width: 50%;
+                justify-self: center;
+            }
+
+            .sobre {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .simbolo {
+                height: 250px;
+            }
+
+            .simbolo span {
+                font-size: 130px;
+            }
+
+            .acontecimento {
+                grid-template-columns: 65px 1fr;
+                gap: 20px;
+            }
+
+            .acontecimento:not(:last-child)::after {
+                left: 55px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+        }
+
+        /* ACESSIBILIDADE */
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <a href="#inicio" class="logo">B<span>✦</span>TS</a>
+
+        <button
+            class="menu"
+            id="botaoMenu"
+            type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false"
+        >
+            ☰
+        </button>
+
+        <nav id="menuNavegacao">
+            <a href="#inicio">Início</a>
+            <a href="#membros">Os sete</a>
+            <a href="#sobre">Sobre</a>
+            <a href="#musica">Música</a>
+            <a href="#historia">História</a>
+            <a href="#army">ARMY</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- INÍCIO -->
+
+        <section class="hero" id="inicio">
+
+            <div class="hero-image"></div>
+
+            <div class="hero-content">
+                <div class="eyebrow">O UNIVERSO DO BTS</div>
+
+                <h1>BTS</h1>
+
+                <h2>ALÉM DAS ESTRELAS</h2>
+
+                <p>
+                    Sete almas.<br>
+                    Um universo.<br>
+                    Para sempre juntos. ♡
+                </p>
+
+                <a href="#membros" class="botao-principal">
+                    Descubra o universo →
+                </a>
+            </div>
+
+            <div class="rolagem">ROLE PARA EXPLORAR ↓</div>
+
+        </section>
+
+        <!-- INTEGRANTES -->
+
+        <section class="membros" id="membros">
+
+            <div class="cabecalho-membros revelar">
+
+                <div class="etiqueta">OS SETE</div>
+
+                <h2 class="titulo">
+                    Sete nomes.<br>
+                    <em>Uma eternidade.</em>
+                </h2>
+
+                <p class="descricao">
+                    Cada um possui sua própria luz.
+                    Juntos, formam algo extraordinário.
+                    Escolha um integrante para conhecê-lo.
+                </p>
+
+            </div>
+
+            <div class="grade-membros">
+
+                <button
+                    class="membro revelar"
+                    type="button"
+                    data-nome="RM"
+                    data-descricao="O líder que transforma pensamentos em palavras."
+                >
+                    <img src="img/rm.jpg" alt="Foto de RM" loading="lazy">
+                    <span class="numero">01</span>
+                    <h3>RM</h3>
+                    <span class="nome-completo">KIM NAMJOON</span>
+                </button>
+
+                <button
+                    class="membro revelar"
+                    type="button"
+                    data-nome="Jin"
+                    data-descricao="O humor, a voz e o coração que iluminam o grupo."
+                >
+                    <img src="img/jin.jpg" alt="Foto de Jin" loading="lazy">
+                    <span class="numero">02</span>
+                    <h3>Jin</h3>
+                    <span class="nome-completo">KIM SEOKJIN</span>
+                </button>
+
+                <button
+                    class="membro revelar"
+                    type="button"
+                    data-nome="SUGA"
+                    data-descricao="Um artista que transforma sentimentos em música."
+                >
+                    <img src="img/suga.jpg" alt="Foto de SUGA" loading="lazy">
+                    <span class="numero">03</span>
+                    <h3>SUGA</h3>
+                    <span class="nome-completo">MIN YOONGI</span>
+                </button>
+
+                <button
+                    class="membro revelar"
+                    type="button"
+                    data-nome="j-hope"
+                    data-descricao="Energia, dança e uma luz impossível de ignorar."
+                >
+                    <img src="img/jhope.jpg" alt="Foto de j-hope" loading="lazy">
+                    <span class="numero">04</span>
+                    <h3>j-hope</h3>
+                    <span class="nome-completo">JUNG HOSEOK</span>
+                </button>
+
+                <button
+                    class="membro revelar"
+                    type="button"
+                    data-nome="Jimin"
+                    data-descricao="Delicadeza, talento e uma presença inesquecível."
+                >
+                    <img src="img/jimin.jpg" alt="Foto de Jimin" loading="lazy">
+                    <span class="numero">05</span>
+                    <h3>Jimin</h3>
+                    <span class="nome-completo">PARK JIMIN</span>
+                </button>
+
+                <button
+                    class="membro revelar"
+                    type="button"
+                    data-nome="V"
+                    data-descricao="Uma personalidade única e uma voz marcante."
+                >
+                    <img src="img/v.jpg" alt="Foto de V" loading="lazy">
+                    <span class="numero">06</span>
+                    <h3>V</h3>
+                    <span class="nome-completo">KIM TAEHYUNG</span>
+                </button>
+
+                <button
+                    class="membro revelar"
+                    type="button"
+                    data-nome="Jungkook"
+                    data-descricao="Talento, determinação e uma paixão enorme pela música."
+                >
+                    <img src="img/jungkook.jpg" alt="Foto de Jungkook" loading="lazy">
+                    <span class="numero">07</span>
+                    <h3>Jungkook</h3>
+                    <span class="nome-completo">JEON JUNGKOOK</span>
+                </button>
+
+            </div>
+
+            <div
+                class="detalhe-membro"
+                id="detalheMembro"
+                aria-live="polite"
+            ></div>
+
+        </section>
+
+        <!-- SOBRE -->
+
+        <section class="sobre revelar" id="sobre">
+
+            <div class="simbolo">
+                <span>∞</span>
+            </div>
+
+            <div>
+
+                <div class="etiqueta">MAIS QUE MÚSICA</div>
+
+                <h2 class="titulo">
+                    Uma conexão<br>
+                    <em>que não conhece distância.</em>
+                </h2>
+
+                <p class="descricao">
+                    O BTS começou sua trajetória em 2013 e construiu
+                    uma história que ultrapassou fronteiras.
+
+                    <br><br>
+
+                    Através da música, sete artistas compartilharam
+                    sonhos, dificuldades, conquistas e mensagens
+                    que tocaram milhões de pessoas.
+
+                    <br><br>
+
+                    E em algum lugar do mundo, sempre existe alguém
+                    que encontra um pouco de si em suas canções.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- MÚSICA -->
+
+        <section class="musica" id="musica">
+
+            <div class="revelar">
+
+                <div class="etiqueta">DÊ O PLAY</div>
+
+                <h2 class="titulo">
+                    Deixe a música <em>falar.</em>
+                </h2>
+
+                <p class="descricao">
+                    Porque algumas músicas não são apenas ouvidas.
+                    Elas são sentidas.
+                </p>
+
+            </div>
+
+            <div class="spotify revelar">
+
+                <iframe
+                    src="https://open.spotify.com/embed/artist/3Nrfpe0tUJi4K4DXYWgMUX?utm_source=generator&theme=0"
+                    title="Músicas do BTS no Spotify"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy">
+                </iframe>
+
+            </div>
+
+        </section>
+
+        <!-- HISTÓRIA -->
+
+        <section id="historia">
+
+            <div class="revelar" style="text-align: center;">
+
+                <div class="etiqueta">A JORNADA</div>
+
+                <h2 class="titulo">
+                    De 2013 <em>ao infinito.</em>
+                </h2>
+
+                <p class="descricao" style="margin-left: auto; margin-right: auto;">
+                    Uma trajetória construída com música, coragem
+                    e milhares de histórias.
+                </p>
+
+            </div>
+
+            <div class="linha-do-tempo">
+
+                <div class="acontecimento revelar">
+                    <strong>2013</strong>
+                    <div>
+                        <h3>O primeiro capítulo</h3>
+                        <p>O BTS estreia oficialmente com 2 COOL 4 SKOOL.</p>
+                    </div>
+                </div>
+
+                <div class="acontecimento revelar">
+                    <strong>2015</strong>
+                    <div>
+                        <h3>O momento mais bonito da vida</h3>
+                        <p>Uma fase que marcou profundamente sua identidade musical.</p>
+                    </div>
+                </div>
+
+                <div class="acontecimento revelar">
+                    <strong>2017</strong>
+                    <div>
+                        <h3>Amar a si mesmo</h3>
+                        <p>Uma mensagem de amor-próprio conquista o mundo.</p>
+                    </div>
+                </div>
+
+                <div class="acontecimento revelar">
+                    <strong>2020</strong>
+                    <div>
+                        <h3>Dynamite</h3>
+                        <p>Um sucesso global que apresentou o grupo a novos públicos.</p>
+                    </div>
+                </div>
+
+                <div class="acontecimento revelar">
+                    <strong>2022</strong>
+                    <div>
+                        <h3>Proof</h3>
+                        <p>Uma celebração da história construída até então.</p>
+                    </div>
+                </div>
+
+                <div class="acontecimento revelar">
+                    <strong>2026</strong>
+                    <div>
+                        <h3>Um novo capítulo</h3>
+                        <p>Uma nova etapa na história do grupo e do ARMY.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- MENSAGEM PARA O ARMY -->
+
+        <section class="surpresa" id="army">
+
+            <div class="etiqueta">UMA MENSAGEM PARA VOCÊ</div>
+
+            <h2 class="titulo">
+                Querido <em>ARMY.</em>
+            </h2>
+
+            <p class="descricao" style="margin: auto;">
+                Existe uma mensagem especial esperando por você.
+                Mas ela precisa ser descoberta.
+            </p>
+
+            <button id="botaoMensagem" type="button">
+                Abrir minha mensagem ♡
+            </button>
+
+            <div class="mensagem" id="mensagem" aria-live="polite">
+                "Você pode estar longe deles, mas a música
+                sempre encontra um jeito de aproximar corações.
+                Borahae! 💜"
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+
+    <footer>
+        <strong>BTS PARA SEMPRE</strong>
+        <span>Feito com amor para o ARMY.</span>
+        <span>보라해 ♡</span>
+    </footer>
+
+    <script>
+        // MENU PARA CELULAR
+
+        const botaoMenu = document.getElementById('botaoMenu');
+        const menuNavegacao = document.getElementById('menuNavegacao');
+
+        botaoMenu.addEventListener('click', function () {
+            const menuAberto = menuNavegacao.classList.toggle('aberto');
+
+            botaoMenu.setAttribute('aria-expanded', menuAberto);
+            botaoMenu.setAttribute(
+                'aria-label',
+                menuAberto ? 'Fechar menu' : 'Abrir menu'
+            );
+        });
+
+        // FECHAR MENU AO CLICAR EM UM LINK
+
+        document.querySelectorAll('#menuNavegacao a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                menuNavegacao.classList.remove('aberto');
+                botaoMenu.setAttribute('aria-expanded', 'false');
+                botaoMenu.setAttribute('aria-label', 'Abrir menu');
+            });
+        });
+
+        // MOSTRAR INFORMAÇÕES DOS INTEGRANTES
+
+        const detalheMembro = document.getElementById('detalheMembro');
+        const botoesMembros = document.querySelectorAll('.membro');
+
+        botoesMembros.forEach(function (botao) {
+            botao.addEventListener('click', function () {
+                const nome = botao.dataset.nome;
+                const descricao = botao.dataset.descricao;
+
+                detalheMembro.innerHTML = '';
+
+                const nomeElemento = document.createElement('strong');
+                nomeElemento.textContent = nome;
+
+                const quebraLinha = document.createElement('br');
+
+                const descricaoElemento = document.createElement('span');
+                descricaoElemento.textContent = descricao;
+
+                detalheMembro.append(
+                    nomeElemento,
+                    quebraLinha,
+                    descricaoElemento
+                );
+
+                detalheMembro.classList.add('visivel');
+            });
+        });
+
+        // ABRIR MENSAGEM SURPRESA
+
+        const botaoMensagem = document.getElementById('botaoMensagem');
+        const mensagem = document.getElementById('mensagem');
+
+        botaoMensagem.addEventListener('click', function () {
+            mensagem.classList.add('visivel');
+            botaoMensagem.textContent = 'Borahae! 💜';
+        });
+
+        // ANIMAÇÕES AO ROLAR A PÁGINA
+
+        const elementos = document.querySelectorAll('.revelar');
+
+        if ('IntersectionObserver' in window) {
+            const observador = new IntersectionObserver(function (entradas, observadorAtual) {
+                entradas.forEach(function (entrada) {
+                    if (entrada.isIntersecting) {
+                        entrada.target.classList.add('visivel');
+                        observadorAtual.unobserve(entrada.target);
+                    }
+                });
+            }, {
+                threshold: 0.12
+            });
+
+            elementos.forEach(function (elemento) {
+                observador.observe(elemento);
+            });
+        } else {
+            elementos.forEach(function (elemento) {
+                elemento.classList.add('visivel');
+            });
+        }
+    </script>
+
+</body>
+</html>
